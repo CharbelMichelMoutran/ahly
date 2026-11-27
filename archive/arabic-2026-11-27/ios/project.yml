@@ -1,0 +1,74 @@
+name: Elder
+options:
+  bundleIdPrefix: com.charbelmoutran
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+targets:
+  Elder:
+    type: application
+    platform: iOS
+    sources: [Elder, Shared, Intents]
+    dependencies:
+      - target: ElderBroadcast
+      - target: ElderControls
+    info:
+      path: Elder/Info.plist
+      properties:
+        CFBundleDisplayName: Companion
+        CFBundleDevelopmentRegion: ar
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [audio]
+        # Shortcuts returns here after running "Companion Send".
+        CFBundleURLTypes:
+          - CFBundleURLName: com.charbelmoutran.elder
+            CFBundleURLSchemes: [companion]
+        NSMicrophoneUsageDescription: "حتى قدر اسمعك وإنت عم تحكي معي. So I can hear you when you talk to me."
+        NSCalendarsFullAccessUsageDescription: "حتى قدر حطلك مواعيدك وذكرك فيها. So I can add your appointments and remind you."
+        NSRemindersFullAccessUsageDescription: "حتى قدر زيد أغراض على لايحة المشتريات. So I can keep your lists, like shopping."
+        NSLocationWhenInUseUsageDescription: "حتى قلّك وين إنت أو بعت مكانك لأهلك إذا طلبت. So I can tell you where you are, or send it to your family when you ask."
+        NSCameraUsageDescription: "حتى قدر شوف الدوا أو الورقة اللي بإيدك. So I can read the medicine box or letter you hold up."
+        NSContactsUsageDescription: "حتى لاقي أهلك وقدر اتصل فيهن إذا احتجت. So I can find your family and reach them if you need help."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.charbelmoutran.elder
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: CC9Y35N3LP
+  ElderBroadcast:
+    type: app-extension
+    platform: iOS
+    sources: [ElderBroadcast, Shared]
+    info:
+      path: ElderBroadcast/Info.plist
+      properties:
+        CFBundleDisplayName: Companion
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+          RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.charbelmoutran.elder.broadcast
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: CC9Y35N3LP
+  ElderControls:
+    type: app-extension
+    platform: iOS
+    sources: [ElderControls, Intents]
+    info:
+      path: ElderControls/Info.plist
+      properties:
+        CFBundleDisplayName: Companion
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.charbelmoutran.elder.controls
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: CC9Y35N3LP

@@ -1,0 +1,6 @@
+.secrets/
+ios/build/
+family/build/
+.DS_Store
+xcuserdata/
+supabase/.temp/

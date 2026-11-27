@@ -1,0 +1,55 @@
+name: Elder
+options:
+  bundleIdPrefix: com.charbelmoutran
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+targets:
+  Elder:
+    type: application
+    platform: iOS
+    sources: [Elder, Shared]
+    dependencies:
+      - target: ElderBroadcast
+    info:
+      path: Elder/Info.plist
+      properties:
+        CFBundleDisplayName: Ahly
+        CFBundleDevelopmentRegion: en
+        UILaunchScreen:
+          UIColorName: Melon
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [audio]
+        UIAppFonts: [Pacifico-Regular.ttf]
+        # Light appearance only: the app stays melon in dark mode.
+        UIUserInterfaceStyle: Light
+        NSMicrophoneUsageDescription: "So I can hear you when you talk to me."
+        NSCameraUsageDescription: "So I can see what you show me."
+        NSContactsUsageDescription: "So I can find the person closest to you and invite them to the family app."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.charbelmoutran.elder
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: CC9Y35N3LP
+  ElderBroadcast:
+    type: app-extension
+    platform: iOS
+    sources: [ElderBroadcast, Shared]
+    info:
+      path: ElderBroadcast/Info.plist
+      properties:
+        CFBundleDisplayName: Companion
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+          RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.charbelmoutran.elder.broadcast
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: CC9Y35N3LP

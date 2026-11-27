@@ -1,0 +1,51 @@
+name: Family
+options:
+  bundleIdPrefix: com.charbelmoutran
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+targets:
+  Family:
+    type: application
+    platform: iOS
+    sources: [Family]
+    info:
+      path: Family/Info.plist
+      properties:
+        CFBundleDisplayName: Family
+        CFBundleDevelopmentRegion: en
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [com.charbelmoutran.family.refresh]
+        CFBundleURLTypes:
+          - CFBundleURLName: com.charbelmoutran.family
+            CFBundleURLSchemes: [companionfamily]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.charbelmoutran.family
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: CC9Y35N3LP
+  FamilyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [FamilyUITests]
+    dependencies:
+      - target: Family
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.charbelmoutran.family.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: CC9Y35N3LP
+schemes:
+  Family:
+    build:
+      targets:
+        Family: all
+    test:
+      targets: [FamilyUITests]

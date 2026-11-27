@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Ahly Fitness Style</title>
+<style>
+:root{--melon:#FFD4B8;--ink:#2A1610;--terracotta:#B9472A;--amber:#F0A13A;--stop:#9E1F1A}
+body{font-family:ui-rounded,-apple-system,system-ui;margin:32px;background:#f4f4f4;color:var(--ink);display:flex;gap:40px;flex-wrap:wrap}
+h3{margin:0 0 10px;font-size:15px;font-family:-apple-system,system-ui}
+.phone{width:390px;height:780px;background:var(--melon);border-radius:44px;padding:30px 16px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;box-shadow:0 0 0 8px #1b1b1b}
+.title{font-weight:800;font-size:40px;letter-spacing:-.8px;padding-left:6px}
+.hero{flex:1;display:flex;align-items:center;justify-content:center;position:relative}
+.hero img{width:230px}
+.steam{position:absolute;top:calc(50% - 150px);left:50%;transform:translateX(-50%);opacity:0}
+.steam path{stroke:#fff;stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:90 200;stroke-dashoffset:90}
+.talking .steam{opacity:1}
+.talking .steam path{animation:draw 2.6s ease-in-out infinite}
+.talking .steam path:nth-child(2){animation-delay:1.3s}
+@keyframes draw{0%{stroke-dashoffset:90;opacity:0}30%{opacity:.9}100%{stroke-dashoffset:-150;opacity:0}}
+@media (prefers-reduced-motion:reduce){.talking .steam path{animation:none;stroke-dasharray:none;opacity:.6}}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{aspect-ratio:1;border-radius:30px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;background:#fff}
+.tile .ic{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.tile b{font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1.05}
+.tile.main{background:var(--terracotta);color:#fff}
+.tile.main .ic{background:rgba(255,255,255,.22);color:#fff}
+.tile.alt .ic{background:var(--amber);color:var(--ink)}
+.tile.stop{background:var(--stop);color:#fff}
+.tile.stop .ic{background:rgba(255,255,255,.22);color:#fff}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3" fill="currentColor"/></symbol>
+<symbol id="cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="currentColor"/><circle cx="12" cy="13.5" r="3.6" fill="#F0A13A"/></symbol>
+</defs></svg>
+
+<div><h3>Idle</h3><div class="phone">
+<div class="title">Hello!</div>
+<div class="hero"><svg class="steam" width="120" height="70" viewBox="0 0 120 70"><path d="M45 70 C30 50 60 40 45 20 C38 10 50 4 48 0"/><path d="M75 70 C60 50 90 40 75 20 C68 10 80 4 78 0"/></svg><img src="cup-only.png"></div>
+<div class="tiles">
+<div class="tile main"><div class="ic"><svg width="28" height="28"><use href="#mic"/></svg></div><b>Let's<br>chat</b></div>
+<div class="tile alt"><div class="ic"><svg width="28" height="28"><use href="#cam"/></svg></div><b>Show<br>me</b></div>
+</div></div></div>
+
+<div><h3>Listening</h3><div class="phone">
+<div class="title">I'm listening…</div>
+<div class="hero"><svg class="steam" width="120" height="70" viewBox="0 0 120 70"><path d="M45 70 C30 50 60 40 45 20 C38 10 50 4 48 0"/><path d="M75 70 C60 50 90 40 75 20 C68 10 80 4 78 0"/></svg><img src="cup-only.png"></div>
+<div class="tiles">
+<div class="tile stop"><div class="ic"><svg width="26" height="26"><use href="#stop"/></svg></div><b>Stop<br>chatting</b></div>
+<div class="tile alt"><div class="ic"><svg width="28" height="28"><use href="#cam"/></svg></div><b>Show<br>me</b></div>
+</div></div></div>
+
+<div><h3>Talking (ribbons)</h3><div class="phone talking">
+<div class="title">Talking…</div>
+<div class="hero"><svg class="steam" width="120" height="70" viewBox="0 0 120 70"><path d="M45 70 C30 50 60 40 45 20 C38 10 50 4 48 0"/><path d="M75 70 C60 50 90 40 75 20 C68 10 80 4 78 0"/></svg><img src="cup-only.png"></div>
+<div class="tiles">
+<div class="tile stop"><div class="ic"><svg width="26" height="26"><use href="#stop"/></svg></div><b>Stop<br>chatting</b></div>
+<div class="tile alt"><div class="ic"><svg width="28" height="28"><use href="#cam"/></svg></div><b>Show<br>me</b></div>
+</div></div></div>
+</body></html>

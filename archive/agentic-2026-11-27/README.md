@@ -1,0 +1,1 @@
+Agentic version of the elder app and functions (phone tools, contacts, camera eyes, Shortcuts, Siri, Lock Screen control, reminders), saved on 2026-11-27 before v1 was cut down to chat, guided screen sharing and family notes. Copy files back to restore it.
