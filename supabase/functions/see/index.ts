@@ -4,6 +4,7 @@
 // Response: { answer: string }, spoken as is.
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { PERSONA } from "../_shared/persona.ts";
+import { overQuota, withCors } from "../_shared/web.ts";
 
 const client = new Anthropic();
 
@@ -19,10 +20,12 @@ const RULES = `You are now looking through the phone's camera. The person holds 
 
 type Turn = { role: "user" | "assistant"; content: string };
 
-Deno.serve(async (req) => {
+Deno.serve(withCors(async (req) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
   const { question, jpeg, history } = (await req.json()) as { question?: string; jpeg?: string; history?: Turn[] };
   if (!jpeg) return new Response("jpeg is required", { status: 400 });
+  const blocked = await overQuota(req, "see");
+  if (blocked) return blocked;
 
   const earlier = (history ?? []).map((t) => `${t.role === "user" ? "Person" : "You"}: ${t.content}`).join("\n");
   const response = await client.messages.create({
@@ -44,4 +47,4 @@ Deno.serve(async (req) => {
   if (response.stop_reason === "refusal") return Response.json({ answer: "I'm sorry, I can't help with that one." });
   const answer = response.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join(" ").trim();
   return Response.json({ answer: answer || "I couldn't see anything clearly. Could you hold it up again?" });
-});
+}));

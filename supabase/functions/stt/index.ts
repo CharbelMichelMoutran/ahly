@@ -1,9 +1,10 @@
 // Transcribes one recorded utterance with ElevenLabs Scribe.
 // Request: multipart form with an "audio" file. Response: { text, language_code, words }.
 // Word timings are kept because speech monitoring will use pauses and speech rate later.
+import { overQuota, withCors } from "../_shared/web.ts";
 const API_KEY = Deno.env.get("ELEVENLABS_API_KEY")!;
 
-Deno.serve(async (req) => {
+Deno.serve(withCors(async (req) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
 
   const form = await req.formData();
@@ -18,11 +19,18 @@ Deno.serve(async (req) => {
   upstreamForm.append("language_code", "eng");
   upstreamForm.append("file", audio, audio.name || "utterance.m4a");
 
+  const quota = overQuota(req, "stt"); // checked alongside the request, so transcribing starts no later
   const upstream = await fetch("https://api.elevenlabs.io/v1/speech-to-text", {
     method: "POST",
     headers: { "xi-api-key": API_KEY },
     body: upstreamForm,
   });
+
+  const blocked = await quota;
+  if (blocked) {
+    await upstream.body?.cancel();
+    return blocked;
+  }
 
   if (!upstream.ok) {
     const detail = await upstream.text();
@@ -32,4 +40,4 @@ Deno.serve(async (req) => {
 
   const { text, language_code, words } = await upstream.json();
   return Response.json({ text, language_code, words });
-});
+}));
