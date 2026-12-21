@@ -3,8 +3,9 @@
 Cuts the teal middle panel's cup out of the source, removes the background,
 adds an organic latte-art heart on the coffee, and writes:
   cup-only.png       transparent cup for the main screen
-  AppIcon-1024.png   square, opaque App Store icon (iOS applies the corner mask)
-  ahly-icon.png      rounded preview used by the mockups
+  AppIcon-1024.png         elder app icon: one cup on amber, square and opaque (iOS applies the corner mask)
+  AppIcon-family-1024.png  family app icon: two cups on terracotta, the same cup shared
+  ahly-icon.png            rounded preview used by the mockups
 Needs Pillow. When the licensed full-resolution file arrives, replace
 cup-source.webp and adjust the crop boxes below.
 """
@@ -45,13 +46,24 @@ c.alpha_composite(heart,(int(hx-heart.width/2),int(hy-heart.height/2)))
 c.save('cup-only.png')
 
 MELON=(255,212,184,255)
-app=Image.new('RGBA',(1024,1024),MELON)
+AMBER=(240,161,58,255)       # elder app icon background, chosen by the owner on 2026-11-28
+TERRACOTTA=(185,71,42,255)  # family app icon background (#B9472A), chosen by the owner on 2026-12-13
+
+app=Image.new('RGBA',(1024,1024),AMBER)
 big=c.resize((800,int(c.height*800/c.width)),Image.LANCZOS)
 app.alpha_composite(big,((1024-big.width)//2,(1024-big.height)//2+16))
 app.convert('RGB').save('AppIcon-1024.png')
 
 icon=Image.new('RGBA',(600,600))
 mask=Image.new('L',(600,600)); ImageDraw.Draw(mask).rounded_rectangle((0,0,599,599),132,fill=255)
-icon.paste(MELON,mask=mask)
+icon.paste(AMBER,mask=mask)
 icon.alpha_composite(c,((600-c.width)//2,(600-c.height)//2+10))
 icon.save('ahly-icon.png')
+
+# Family app: a second, smaller cup behind the first, as coffee shared with family.
+fam=Image.new('RGBA',(1024,1024),TERRACOTTA)
+back=c.resize((560,int(c.height*560/c.width)),Image.LANCZOS)
+front=c.resize((680,int(c.height*680/c.width)),Image.LANCZOS)
+fam.alpha_composite(back,(1024-back.width-70,250))
+fam.alpha_composite(front,(70,1024-front.height-230))
+fam.convert('RGB').save('AppIcon-family-1024.png')

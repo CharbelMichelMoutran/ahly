@@ -6,7 +6,8 @@ Last updated: 2026-11-27. For whoever builds the elder app UI in `ios/`. Every d
 | File | What it is |
 |---|---|
 | `mockup-fitness.html` | Reference mockup: idle, listening, talking states at real iPhone width |
-| `AppIcon-1024.png` | App Store icon: square, opaque, iOS adds the corner mask. Drop into the asset catalog's AppIcon |
+| `AppIcon-1024.png` | Elder app icon: square, opaque, iOS adds the corner mask. Drop into the asset catalog's AppIcon |
+| `AppIcon-family-1024.png` | Family app icon, same format |
 | `cup-only.png` | Transparent cup for the main screen (asset catalog image set) |
 | `ahly-icon.png` | Rounded icon preview used by the mockup only |
 | `make_icon.py` | Regenerates the three PNGs from `cup-source.webp` (needs Pillow) |
@@ -20,7 +21,8 @@ Last updated: 2026-11-27. For whoever builds the elder app UI in `ios/`. Every d
 ## Name and brand
 - Name: **Ahly** (Arabic for "my family / my people").
 - Wordmark: Pacifico (Google Fonts, SIL Open Font License, bundle the .ttf), in terracotta. Only for the wordmark, never for UI text: script is hard to read for older eyes.
-- App icon: `AppIcon-1024.png`, a traditional Lebanese finjan with a poured latte-art heart on the coffee, on melon.
+- App icon: `AppIcon-1024.png`, a traditional Lebanese finjan with a poured latte-art heart on the coffee, on amber (changed from melon on 2026-11-28).
+- Family app icon: `AppIcon-family-1024.png`, two of the same finjans (coffee shared with family) on terracotta `#B9472A` (chosen 2026-12-13; melon and sage were tried). The family app uses the same colors and SF Pro Rounded type, with titles in the 40pt heavy title style.
   - **Blocker before shipping:** the cup comes from a Shutterstock preview (image 2160484063, low resolution, unlicensed). License it, get the full-resolution file, replace `cup-source.webp` with it and rerun `make_icon.py` (adjust the crop boxes). Until then the icon and cup look slightly soft, fine for development.
 
 ## Colors
@@ -32,6 +34,8 @@ Last updated: 2026-11-27. For whoever builds the elder app UI in `ios/`. Every d
 | deep red | `#9E1F1A` | Active chat state ("Stop chatting") |
 | ink | `#2A1610` | All text on light surfaces |
 | white | `#FFFFFF` | "Show me" tile, text on terracotta / deep red |
+| blush | `#FBE6DF` | Ahly Family background (web demo since 2026-12-13; the iOS family app still uses melon). Olive and sage were tried and rejected |
+| amber page | `#F3C77E` | Web demo landing page around the phones (2026-12-13). Rejected: espresso, gray, khaki, beige; dusty rose was the runner-up |
 
 No cream or beige anywhere. Avoid blue/purple pairs and pale greys.
 
@@ -45,10 +49,11 @@ No cream or beige anywhere. Avoid blue/purple pairs and pale greys.
 Reference: `mockup-fitness.html`. Top to bottom on melon:
 1. Status word as a large left-aligned title, top-left, like an Apple large title.
 2. The cup (`cup-only.png`), centered in the remaining space, about 70% of screen width (owner asked for it a bit bigger on 2026-11-27).
-3. Two square tiles side by side at the bottom, safe-area padding, 12pt gap, 16pt side margins.
+3. Two square tiles side by side: "Can you help me?" (left) and "Show me" (right), 12pt gap, 16pt side margins.
+4. Under them, a wide "Let's chat" bar across the full width, 12pt gap, safe-area padding below. Changed from two tiles to three buttons on 2026-11-27 (owner approved mockup "Ahly Three Buttons").
 
 States:
-| State | Title | Cup | Left tile |
+| State | Title | Cup | Chat bar |
 |---|---|---|---|
 | Idle | "Hello!" (later: the elder's name, e.g. "Hello, Teta!") | Still | "Let's chat", terracotta, `mic.fill` |
 | Listening (elder's turn) | "I'm listening…" | Still | "Stop chatting", deep red, `stop.fill` |
@@ -62,11 +67,13 @@ Rising ribbons replace the old orb and the earlier steam capsules: they tell the
 - Reduce Motion: show both curves fully drawn at 0.6 opacity, no animation.
 
 ## Tiles
-- A little taller than wide (width to height 0.9), 30pt corner radius, 18pt padding, no shadow: color contrast against melon carries them, as in Apple Fitness.
-- Icon in a 68pt circle at the top-left; label at the bottom-left, 34pt heavy, tight tracking (-0.5), one word per line ("Let's / chat").
-- Chat tile: filled terracotta (deep red while chatting), white text, icon circle in 22% white.
+- Square tiles (width to height 1), 30pt corner radius, 18pt padding, no shadow: color contrast against melon carries them, as in Apple Fitness.
+- Icon in a 68pt circle at the top-left; label at the bottom-left, 34pt heavy, tight tracking (-0.5), at most two lines ("Can you / help me?"), shrinking to 75% before truncating.
+- Wide tiles are bars: at least 112pt tall, icon circle on the left, label beside it on one line. Used for the chat bar, "Stop helping" and the camera's "Done".
+- "Can you help me?" tile: amber, ink text, icon circle in 45% white with an ink `iphone`. Opens guided mode straight away: Ahly asks what she needs, then asks to see her screen.
+- Chat bar: filled terracotta (deep red while chatting), white text, icon circle in 22% white.
 - "Show me" tile: white, ink text, amber icon circle with an ink `camera.fill`.
-- Labels: "Let's chat" / "Stop chatting", "Show me". Never "Camera".
+- Labels: "Can you help me?", "Show me", "Let's chat" / "Stop chatting". Never "Camera".
 
 ## Camera screen
 - Ahly says out loud: "What would you like to show me?" The same sentence is shown at the top in 26pt heavy.
