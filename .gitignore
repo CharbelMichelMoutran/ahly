@@ -1,6 +1,23 @@
+# Secrets: real keys live only in these, never in git.
 .secrets/
+.env
+.env.*
+*.env
+
+# Build output and dependencies
 ios/build/
 family/build/
+node_modules/
+dist/
+.vercel/
+supabase/.temp/
+
+# Local test photos and scratch images in the repo root
+/*.jpeg
+/*.jpg
+/*.png
+
+# Backups and editor files
+*.bundle
 .DS_Store
 xcuserdata/
-supabase/.temp/
