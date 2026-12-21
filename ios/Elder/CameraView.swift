@@ -28,7 +28,7 @@ struct CameraScreen: View {
                 .accessibilityLabel("Camera view")
             Tile(label: "Done", icon: "checkmark", fill: Theme.terracotta, textColor: .white,
                  iconCircle: .white.opacity(0.22), iconColor: .white, wide: true) {
-                conversation.replySource = { Backend.streamReply(messages: $0) }
+                conversation.replySource = Conversation.chatReplies
                 onDone()
             }
         }
@@ -43,7 +43,7 @@ struct CameraScreen: View {
         }
         .onDisappear {
             camera.stop()
-            conversation.replySource = { Backend.streamReply(messages: $0) }
+            conversation.replySource = Conversation.chatReplies
         }
     }
 

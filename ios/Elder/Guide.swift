@@ -113,7 +113,7 @@ final class Guide {
             if let recording = utterance {
                 quietRounds = 0
                 phase = .thinking
-                guard let text = try? await Backend.transcribe(fileURL: recording),
+                guard let text = try? await Hearing.transcribe(recording),
                       !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
                     utterance = await listen()
                     continue

@@ -43,17 +43,26 @@ enum Backend {
         case callRedCross
         /// The server sent the family an urgent alert.
         case toldFamily
+        /// An ability the phone runs and reports back on, such as send_email or check_email.
+        case tool(name: String, input: [String: String])
     }
 
     /// Streams Claude's reply as text chunks, then the abilities Claude used.
-    static func streamReply(messages: [ChatMessage]) -> AsyncThrowingStream<ReplyEvent, Error> {
+    static func streamReply(messages: [ChatMessage], gmail: String?, checkin: String? = nil, speech: DailyChat.Speech? = nil) -> AsyncThrowingStream<ReplyEvent, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
                 do {
                     var request = await makeRequest("chat")
                     request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-                    struct Body: Encodable { let messages: [ChatMessage]; let now: String }
-                    request.httpBody = try JSONEncoder().encode(Body(messages: messages, now: Self.localNow()))
+                    // `gmail` is the signed-in address, so Claude knows whether email still needs a sign-in.
+                    // During the daily chat, `checkin` and `speech` let the server keep her turns and speech measures.
+                    struct Body: Encodable {
+                        let messages: [ChatMessage]; let now: String; let today: String; let gmail: String?
+                        let checkin: String?; let speech: DailyChat.Speech?
+                    }
+                    let today = Date.now.formatted(.iso8601.year().month().day())
+                    request.httpBody = try JSONEncoder().encode(Body(
+                        messages: messages, now: Self.localNow(), today: today, gmail: gmail, checkin: checkin, speech: speech))
 
                     let (bytes, response) = try await URLSession.shared.bytes(for: request)
                     try check(response, nil)
@@ -68,6 +77,8 @@ enum Backend {
                         case "share_screen": continuation.yield(.shareScreen(task: event.action?.input["task"] ?? ""))
                         case "call_red_cross": continuation.yield(.callRedCross)
                         case "tell_family": continuation.yield(.toldFamily)
+                        case let name? where Abilities.names.contains(name):
+                            continuation.yield(.tool(name: name, input: event.action!.input))
                         default: break
                         }
                         if event.done == true { break }

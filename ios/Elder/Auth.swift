@@ -65,6 +65,10 @@ enum Keychain {
         SecItemAdd(item as CFDictionary, nil)
     }
 
+    static func delete(key: String) {
+        SecItemDelete([kSecClass as String: kSecClassGenericPassword, kSecAttrAccount as String: key] as CFDictionary)
+    }
+
     static func load<T: Decodable>(_ type: T.Type, key: String) -> T? {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,

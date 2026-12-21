@@ -11,9 +11,11 @@
 		1E8CC91A0E4657BF3E83178E /* GuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D90BCF34490A90923D37DA1F /* GuideView.swift */; };
 		268CB468A9DDC9B65A8AD984 /* ElderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D08E84EDA438E9BD67A2AFAC /* ElderApp.swift */; };
 		304E890264B48DB4C1CDE27F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3409510EDCAAC4DB76194CFE /* ContentView.swift */; };
+		3B309EA08D9EC7BD8FCECC1C /* Gmail.swift in Sources */ = {isa = PBXBuildFile; fileRef = F728B4509DA7973C04EEDE47 /* Gmail.swift */; };
 		4172C1F48D5C4AA069239B75 /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CA668F7FF1D1DA0410D56AE /* Design.swift */; };
 		42F52FBF17089A3DB730F9C0 /* GuideLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94731225B58EDEDD8C9C1045 /* GuideLink.swift */; };
 		4B60A2F62391910E4F9810B7 /* Conversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 446C4F93AA4812424EC7B75F /* Conversation.swift */; };
+		4F10D4DB5E1385DB004C5BF8 /* Abilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 513466112804462958519FF2 /* Abilities.swift */; };
 		78DCAAE419492067336C7EFF /* Recorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98D2245F9EE12F518A097EFF /* Recorder.swift */; };
 		834622C5B489F3C06D9B38B9 /* CameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B4E5658983B97CECD990809 /* CameraView.swift */; };
 		8A39E339026666864F2B74E5 /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB868C36D179BB78933FB4C4 /* SampleHandler.swift */; };
@@ -27,6 +29,7 @@
 		D505845511C6AEE308B8BCC2 /* Speaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C8197153712D2C3CCA007A /* Speaker.swift */; };
 		E4E2525188DB74A49C931614 /* ElderBroadcast.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 33470FFD4E83771330152882 /* ElderBroadcast.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E636D30745A241F2378F6427 /* Guide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89BA20D3FE474FE44373089B /* Guide.swift */; };
+		F7AED48FD22DE6E48731CE25 /* Hearing.swift in Sources */ = {isa = PBXBuildFile; fileRef = D56805F6B0C8A621F29C8B07 /* Hearing.swift */; };
 		FAA92755C94CA0E088B77400 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FA2A0F17203A3D0A80A6D241 /* Assets.xcassets */; };
 		FB1979B5F20326ED59F8BA86 /* GuideLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94731225B58EDEDD8C9C1045 /* GuideLink.swift */; };
 		FE84000434379169B8C1B7F5 /* Onboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A339F475F1DDF0DB33FD591 /* Onboarding.swift */; };
@@ -65,6 +68,7 @@
 		3CD5011393688458731B22B0 /* FrameServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameServer.swift; sourceTree = "<group>"; };
 		4251E299D1D788D7FD9CF84F /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		446C4F93AA4812424EC7B75F /* Conversation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Conversation.swift; sourceTree = "<group>"; };
+		513466112804462958519FF2 /* Abilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Abilities.swift; sourceTree = "<group>"; };
 		89BA20D3FE474FE44373089B /* Guide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Guide.swift; sourceTree = "<group>"; };
 		8B4E5658983B97CECD990809 /* CameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraView.swift; sourceTree = "<group>"; };
 		94731225B58EDEDD8C9C1045 /* GuideLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideLink.swift; sourceTree = "<group>"; };
@@ -76,11 +80,13 @@
 		CDA3EC2F3250AD12BAD82E4A /* Auth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Auth.swift; sourceTree = "<group>"; };
 		CEBF3731031033CCC8362B77 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		D08E84EDA438E9BD67A2AFAC /* ElderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElderApp.swift; sourceTree = "<group>"; };
+		D56805F6B0C8A621F29C8B07 /* Hearing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hearing.swift; sourceTree = "<group>"; };
 		D5EF3D9320011FBCB493E811 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
 		D90BCF34490A90923D37DA1F /* GuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideView.swift; sourceTree = "<group>"; };
 		D9D4761263CCAAA7873505D1 /* Elder.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Elder.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E201BF30F6F0916DBCF0273D /* Log.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Log.swift; sourceTree = "<group>"; };
 		F62E8B7F07234874CAFA7CDC /* ScreenText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenText.swift; sourceTree = "<group>"; };
+		F728B4509DA7973C04EEDE47 /* Gmail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Gmail.swift; sourceTree = "<group>"; };
 		FA2A0F17203A3D0A80A6D241 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -113,6 +119,7 @@
 		BC3DDD74E22F571774E8B4B6 /* Elder */ = {
 			isa = PBXGroup;
 			children = (
+				513466112804462958519FF2 /* Abilities.swift */,
 				FA2A0F17203A3D0A80A6D241 /* Assets.xcassets */,
 				CDA3EC2F3250AD12BAD82E4A /* Auth.swift */,
 				A5A07726627D2C704D5FD341 /* Backend.swift */,
@@ -123,8 +130,10 @@
 				9CA668F7FF1D1DA0410D56AE /* Design.swift */,
 				D08E84EDA438E9BD67A2AFAC /* ElderApp.swift */,
 				3CD5011393688458731B22B0 /* FrameServer.swift */,
+				F728B4509DA7973C04EEDE47 /* Gmail.swift */,
 				89BA20D3FE474FE44373089B /* Guide.swift */,
 				D90BCF34490A90923D37DA1F /* GuideView.swift */,
+				D56805F6B0C8A621F29C8B07 /* Hearing.swift */,
 				2C945040E83145E7E16EE6F0 /* Info.plist */,
 				E201BF30F6F0916DBCF0273D /* Log.swift */,
 				0A339F475F1DDF0DB33FD591 /* Onboarding.swift */,
@@ -261,6 +270,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4F10D4DB5E1385DB004C5BF8 /* Abilities.swift in Sources */,
 				A98E3F06CF118BD7A59A66E8 /* Auth.swift in Sources */,
 				8CDF61D56F10EA782BBC767B /* Backend.swift in Sources */,
 				834622C5B489F3C06D9B38B9 /* CameraView.swift in Sources */,
@@ -270,9 +280,11 @@
 				4172C1F48D5C4AA069239B75 /* Design.swift in Sources */,
 				268CB468A9DDC9B65A8AD984 /* ElderApp.swift in Sources */,
 				C34E8A5DD2DFBD4FA8714474 /* FrameServer.swift in Sources */,
+				3B309EA08D9EC7BD8FCECC1C /* Gmail.swift in Sources */,
 				E636D30745A241F2378F6427 /* Guide.swift in Sources */,
 				FB1979B5F20326ED59F8BA86 /* GuideLink.swift in Sources */,
 				1E8CC91A0E4657BF3E83178E /* GuideView.swift in Sources */,
+				F7AED48FD22DE6E48731CE25 /* Hearing.swift in Sources */,
 				9E569C04C23FAC0428270859 /* Log.swift in Sources */,
 				FE84000434379169B8C1B7F5 /* Onboarding.swift in Sources */,
 				A0BBFFDC06D28FF09F6134D6 /* OnboardingView.swift in Sources */,

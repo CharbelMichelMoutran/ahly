@@ -87,7 +87,7 @@ final class Onboarding {
             let utterance = try? await recorder.recordUtterance()
             phase = .thinking
             heard = ""
-            if let utterance, let text = try? await Backend.transcribe(fileURL: utterance) {
+            if let utterance, let text = try? await Hearing.transcribe(utterance) {
                 Log.event("onboarding heard: \(text)")
                 heard = text
                 caption = text

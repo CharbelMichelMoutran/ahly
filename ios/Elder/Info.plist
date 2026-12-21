@@ -24,8 +24,12 @@
 	<string>So I can see what you show me.</string>
 	<key>NSContactsUsageDescription</key>
 	<string>So I can find the person closest to you and invite them to the family app.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>So I can find places near you, like a pharmacy or a doctor.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>So I can hear you when you talk to me.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>So I can understand you right here on your phone, quickly and privately.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Pacifico-Regular.ttf</string>

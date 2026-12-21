@@ -65,9 +65,9 @@ struct StatusTitle: View {
     }
 }
 
-/// A tile, a little taller than wide: icon circle at the top left, label at the bottom left. Write the label
-/// with a line break where it should wrap ("Let's\nchat"). At accessibility text sizes the tiles drop their
-/// fixed shape so the label never shrinks.
+/// A square tile: icon circle at the top left, label at the bottom left. Write the label with a line break
+/// where it should wrap ("Show\nme"). A wide tile is a bar instead, icon on the left and the label beside it
+/// on one line. At accessibility text sizes the tiles drop their fixed shape so the label never shrinks.
 struct Tile: View {
     let label: String
     let icon: String
@@ -83,24 +83,27 @@ struct Tile: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(alignment: .leading, spacing: 12) {
-                Image(systemName: icon)
-                    .font(.system(size: 30, weight: .bold))
-                    .foregroundStyle(iconColor)
-                    .frame(width: 68, height: 68)
-                    .background(iconCircle, in: .circle)
-                Spacer(minLength: 0)
-                Text(wide ? spoken : label)
-                    .font(.system(size: labelSize, weight: .heavy, design: .rounded))
-                    .tracking(-0.5)
-                    .lineSpacing(-4)
-                    .foregroundStyle(textColor)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
+            Group {
+                if wide {
+                    HStack(spacing: 16) {
+                        circle
+                        text
+                        Spacer(minLength: 0)
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 18)
+                    .frame(maxWidth: .infinity, minHeight: 112, alignment: .leading)
+                } else {
+                    VStack(alignment: .leading, spacing: 12) {
+                        circle
+                        Spacer(minLength: 0)
+                        text
+                    }
+                    .padding(18)
+                    .frame(maxWidth: .infinity, minHeight: 170, alignment: .leading)
+                    .aspectRatio(typeSize.isAccessibilitySize ? nil : 1, contentMode: .fit)
+                }
             }
-            .padding(18)
-            .frame(maxWidth: .infinity, minHeight: 170, alignment: .leading)
-            .aspectRatio(wide || typeSize.isAccessibilitySize ? nil : 0.9, contentMode: .fit)
             .background(fill, in: .rect(cornerRadius: 30, style: .continuous))
             .contentShape(.rect(cornerRadius: 30, style: .continuous))
         }
@@ -108,18 +111,44 @@ struct Tile: View {
         .accessibilityLabel(spoken)
     }
 
+    private var circle: some View {
+        Image(systemName: icon)
+            .font(.system(size: 30, weight: .bold))
+            .foregroundStyle(iconColor)
+            .frame(width: 68, height: 68)
+            .background(iconCircle, in: .circle)
+    }
+
+    private var text: some View {
+        Text(wide ? spoken : label)
+            .font(.system(size: labelSize, weight: .heavy, design: .rounded))
+            .tracking(-0.5)
+            .lineSpacing(-4)
+            .foregroundStyle(textColor)
+            .multilineTextAlignment(.leading)
+            .lineLimit(typeSize.isAccessibilitySize ? nil : wide ? 1 : 2)
+            .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.75)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
     /// The label on one line, for wide tiles and VoiceOver.
     private var spoken: String { label.replacingOccurrences(of: "\n", with: " ") }
 }
 
 extension Tile {
-    /// "Let's chat" while idle, "Stop chatting" during a conversation.
+    /// The wide bar under the two tiles: "Let's chat" while idle, "Stop chatting" during a conversation.
     static func chat(active: Bool, action: @escaping () -> Void) -> Tile {
         active
-            ? Tile(label: "Stop\nchatting", icon: "stop.fill", fill: Theme.deepRed, textColor: .white,
-                   iconCircle: .white.opacity(0.22), iconColor: .white, action: action)
-            : Tile(label: "Let's\nchat", icon: "mic.fill", fill: Theme.terracotta, textColor: .white,
-                   iconCircle: .white.opacity(0.22), iconColor: .white, action: action)
+            ? Tile(label: "Stop chatting", icon: "stop.fill", fill: Theme.deepRed, textColor: .white,
+                   iconCircle: .white.opacity(0.22), iconColor: .white, wide: true, action: action)
+            : Tile(label: "Let's chat", icon: "mic.fill", fill: Theme.terracotta, textColor: .white,
+                   iconCircle: .white.opacity(0.22), iconColor: .white, wide: true, action: action)
+    }
+
+    /// Opens guided mode, where Ahly asks what she needs and then asks to see her screen.
+    static func help(action: @escaping () -> Void) -> Tile {
+        Tile(label: "Can you\nhelp me?", icon: "iphone", fill: Theme.amber, textColor: Theme.ink,
+             iconCircle: .white.opacity(0.45), iconColor: Theme.ink, action: action)
     }
 
     static func showMe(action: @escaping () -> Void) -> Tile {

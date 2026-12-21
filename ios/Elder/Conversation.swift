@@ -14,7 +14,12 @@ final class Conversation {
     /// Called when the person agrees to share their screen, with what they want to do.
     @ObservationIgnored var onShareScreen: ((String) -> Void)?
     /// Where replies come from: the chat by default, the camera while the camera screen is open.
-    @ObservationIgnored var replySource: @MainActor ([ChatMessage]) -> AsyncThrowingStream<Backend.ReplyEvent, Error> = { Backend.streamReply(messages: $0) }
+    @ObservationIgnored var replySource = Conversation.chatReplies
+    static let chatReplies: @MainActor ([ChatMessage]) -> AsyncThrowingStream<Backend.ReplyEvent, Error> = {
+        let speech = DailyChat.pendingSpeech
+        DailyChat.pendingSpeech = nil
+        return Backend.streamReply(messages: $0, gmail: Gmail.shared.address, checkin: DailyChat.session, speech: speech)
+    }
     @ObservationIgnored private var history: [ChatMessage] = []
     @ObservationIgnored private let recorder = Recorder()
     @ObservationIgnored private let speaker = Speaker()
@@ -150,6 +155,7 @@ final class Conversation {
                     continue
                 }
                 caption = text
+                if prepared == nil, DailyChat.session != nil { DailyChat.pendingSpeech = DailyChat.measure(segments, text: text) }
                 utterance = await respond(to: text, prepared: prepared?.reply)
             } catch {
                 report(error)
@@ -176,6 +182,7 @@ final class Conversation {
         guess = Guess(segments: segments.count, historyCount: base.count, task: Task {
             guard let text = try? await self.transcript(of: segments),
                   !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, !Task.isCancelled else { return nil }
+            if DailyChat.session != nil { DailyChat.pendingSpeech = DailyChat.measure(segments, text: text) }
             return Prepared(text: text, reply: self.replySource(base + [ChatMessage(role: "user", content: text)]))
         })
     }
@@ -183,7 +190,7 @@ final class Conversation {
     private func transcript(of segments: [URL]) async throws -> String {
         var parts: [String] = []
         for url in segments {
-            let task = transcripts[url] ?? Task { try await Backend.transcribe(fileURL: url) }
+            let task = transcripts[url] ?? Task { try await Hearing.transcribe(url) }
             transcripts[url] = task
             parts.append(try await task.value)
         }
@@ -225,6 +232,7 @@ final class Conversation {
         var pending = ""
         var shareTask: String?
         var callRedCross = false
+        var tool: (name: String, input: [String: String])?
         var done: [String] = [] // abilities used, noted in the history so Claude does not offer them again
         do {
             Log.event("asking Claude")
@@ -237,6 +245,9 @@ final class Conversation {
                         callRedCross = true
                         done.append("[used call_red_cross: the phone is offering to call 140, and the family was alerted]")
                     case .toldFamily: done.append("[used tell_family: the family was sent an urgent alert]")
+                    case .tool(let name, let input):
+                        tool = (name, input)
+                        done.append("[used \(name): \(input.map { "\($0.key): \($0.value)" }.sorted().joined(separator: "; "))]")
                     case .text: break
                     }
                     continue
@@ -274,6 +285,16 @@ final class Conversation {
             await UIApplication.shared.open(url)
             return nil
         }
+        if let tool, !interrupted {
+            // The phone runs the ability, then Claude hears the result and says what happened.
+            listening.cancel()
+            phase = .thinking
+            Log.event("running \(tool.name)")
+            // A call, WhatsApp or Maps takes over the phone, so the conversation ends there.
+            guard let result = await Abilities.run(tool.name, tool.input) else { return nil }
+            Log.event("\(tool.name) result: \(result.prefix(120))")
+            return await respond(to: result)
+        }
         if let shareTask, !interrupted {
             // Guided mode takes over the mic and the voice, so this conversation ends here.
             listening.cancel()
@@ -298,13 +319,35 @@ final class Conversation {
     /// Finds where the first complete sentence ends, so speech can start before the reply is done.
     /// With `eager`, used for the first piece of a reply, a comma after a few words also counts.
     private static func sentenceEnd(in text: String, eager: Bool = false) -> String.Index? {
-        let enders: Set<Character> = [".", "!", "?", "؟", "\n", "…"]
-        if let index = text.firstIndex(where: { enders.contains($0) }) { return index }
+        let enders: Set<Character> = [".", "!", "?", "؟", "…"]
+        var index = text.startIndex
+        while index < text.endIndex {
+            let next = text.index(after: index)
+            if text[index] == "\n" { return index }
+            // A full stop only ends a sentence once a space follows it, so "0.4 miles", "sami@gmail.com" and
+            // "Dr. Lee" are never cut in two and read as separate pieces.
+            if enders.contains(text[index]) {
+                guard next < text.endIndex else { return nil } // wait for the next chunk to see what follows
+                if text[next].isWhitespace, !isAbbreviation(text[..<index]) { return index }
+            }
+            index = next
+        }
         let isComma: (Character) -> Bool = { $0 == "،" || $0 == "," }
         if eager, let comma = text.firstIndex(where: isComma), text.distance(from: text.startIndex, to: comma) >= 20 { return comma }
         // Long clauses are cut at a comma so the first sound arrives sooner.
         if text.count > 80, let comma = text.lastIndex(where: isComma) { return comma }
         return nil
+    }
+
+    private static let abbreviations: Set<String> = [
+        "dr", "mr", "mrs", "ms", "st", "ave", "rd", "blvd", "jr", "sr", "vs", "etc", "mt", "ft", "apt", "no",
+        "a.m", "p.m", "e.g", "i.e", "u.s", "inc", "co",
+    ]
+
+    /// Whether the word just before a full stop is a short form like "Dr" or a single initial like "J".
+    private static func isAbbreviation(_ before: Substring) -> Bool {
+        let word = before.split(whereSeparator: \.isWhitespace).last.map { $0.trimmingCharacters(in: .punctuationCharacters.subtracting(["."])) } ?? ""
+        return abbreviations.contains(word.lowercased()) || (word.count == 1 && word.first?.isUppercase == true)
     }
 
     private func prepareAudio() async -> Bool {

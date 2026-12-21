@@ -27,6 +27,8 @@ targets:
         UIUserInterfaceStyle: Light
         NSMicrophoneUsageDescription: "So I can hear you when you talk to me."
         NSCameraUsageDescription: "So I can see what you show me."
+        NSSpeechRecognitionUsageDescription: "So I can understand you right here on your phone, quickly and privately."
+        NSLocationWhenInUseUsageDescription: "So I can find places near you, like a pharmacy or a doctor."
         NSContactsUsageDescription: "So I can find the person closest to you and invite them to the family app."
     settings:
       base:

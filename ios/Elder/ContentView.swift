@@ -37,8 +37,8 @@ struct ContentView: View {
 
 /// The main screen. The app opens on "Hello" and only listens once the person touches "Let's chat".
 struct HomeView: View {
-    /// Starts guided mode, with what the person wants to do.
-    let onShareScreen: (String) -> Void
+    /// Starts guided mode, with what the person wants to do if the chat already found out.
+    let onShareScreen: (String?) -> Void
     @AppStorage("elderName") private var name = ""
     @State private var conversation = Conversation()
     @State private var showingCamera = false
@@ -54,15 +54,30 @@ struct HomeView: View {
             }
         }
         .onAppear {
-            conversation.onShareScreen = onShareScreen
+            conversation.onShareScreen = { onShareScreen($0) }
+            Hearing.prepare()
             conversation.prepareOpening(opening)
             conversation.prepareOpening(CameraScreen.question)
+            conversation.prepareOpening(DailyChat.opening)
         }
         .onChange(of: conversation.phase) { _, phase in
             if phase == .idle {
+                DailyChat.session = nil // the daily chat ends with the conversation
                 conversation.prepareOpening(opening)
                 conversation.prepareOpening(CameraScreen.question)
             }
+        }
+        .onChange(of: ReminderInbox.shared.due, initial: true) { _, due in
+            // A reminder went off: Ahly says it out loud, even in the middle of a conversation.
+            guard let due else { return }
+            ReminderInbox.shared.due = nil
+            conversation.restart(opening: due, event: "[a reminder went off: \(due)]")
+        }
+        .onChange(of: ReminderInbox.shared.dailyChatDue, initial: true) { _, due in
+            guard due else { return }
+            ReminderInbox.shared.dailyChatDue = false
+            DailyChat.session = UUID().uuidString
+            conversation.restart(opening: DailyChat.opening, event: DailyChat.event)
         }
         .onDisappear { conversation.stop() }
         .onChange(of: scenePhase, initial: true) { _, phase in
@@ -75,10 +90,11 @@ struct HomeView: View {
         let chatting = conversation.phase != .idle
         return AhlyScreen(title: conversation.phase.title(idle: greeting), talking: conversation.phase == .speaking) {
             TileRow {
-                Tile.chat(active: chatting) {
-                    chatting ? conversation.stop() : conversation.start(opening: opening)
-                }
+                Tile.help { onShareScreen(nil) }
                 Tile.showMe { showingCamera = true }
+            }
+            Tile.chat(active: chatting) {
+                chatting ? conversation.stop() : conversation.start(opening: opening)
             }
         }
     }
@@ -106,9 +122,10 @@ private struct DesignPreview: View {
             let phase: Conversation.Phase = state == "talking" ? .speaking : state == "listening" ? .listening : .idle
             AhlyScreen(title: phase.title(idle: "Hello, Teta!"), talking: phase == .speaking) {
                 TileRow {
-                    Tile.chat(active: phase != .idle) {}
+                    Tile.help {}
                     Tile.showMe {}
                 }
+                Tile.chat(active: phase != .idle) {}
             }
         }
     }
