@@ -16,6 +16,11 @@ struct PairingView: View {
         NavigationStack {
             Form {
                 Section {
+                } header: {
+                    Wordmark().padding(.top, 8)
+                }
+                Section {} header: { ScreenTitle("Join your family") }
+                Section {
                     LabeledContent("Code") {
                         TextField("6 digits", text: $code)
                             .keyboardType(.numberPad)
@@ -32,13 +37,13 @@ struct PairingView: View {
                             .focused($focused, equals: .name)
                     }
                 } header: {
-                    Text("Enter the code from the SMS")
+                    SectionTitle("Enter the code from the SMS")
                 } footer: {
                     Text("Your family member's companion sent you this code. It works once and lasts 7 days. They will be told that you joined.")
                 }
 
                 if let error = store.error {
-                    Section { Text(error).foregroundStyle(.red) }
+                    Section { Text(error).foregroundStyle(Color.deepRed) }
                 }
 
                 Section {
@@ -62,7 +67,7 @@ struct PairingView: View {
                     Text("Shows Hoda, a demo elder with 30 days of simulated updates. No real person.")
                 }
             }
-            .navigationTitle("Join your family")
+            .ahlyScreen("Join your family")
             .onAppear { code = store.pendingCode; focused = code.isEmpty ? .code : .name }
             .onChange(of: store.pendingCode) { _, new in if !new.isEmpty { code = new; focused = .name } }
         }

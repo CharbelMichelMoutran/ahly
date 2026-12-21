@@ -9,6 +9,7 @@ struct NotesView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section {} header: { ScreenTitle("Notes") }
                 if store.notes.isEmpty {
                     ContentUnavailableView {
                         Label("No notes yet", systemImage: "note.text")
@@ -26,7 +27,7 @@ struct NotesView: View {
                         }
                 }
             }
-            .navigationTitle("Notes")
+            .ahlyScreen("Notes")
             .toolbar {
                 Button("Write a note", systemImage: "square.and.pencil") { composing = true }
             }
@@ -49,7 +50,7 @@ private struct NoteRow: View {
                 if note.tellHer {
                     Spacer()
                     if note.deliveredAt != nil {
-                        Label("Told her", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                        Label("Told her", systemImage: "checkmark.circle.fill").foregroundStyle(Color.terracotta)
                     } else {
                         Label("Will tell her", systemImage: "clock")
                     }
@@ -80,7 +81,7 @@ private struct ComposeNote: View {
                         .lineLimit(4...10)
                         .focused($focused)
                 } header: {
-                    Text("Note for the companion")
+                    SectionTitle("Note for the companion")
                 }
                 Section {
                     Toggle("Tell \(store.elderName)", isOn: $tellHer)
@@ -91,6 +92,7 @@ private struct ComposeNote: View {
                 }
             }
             .navigationTitle("New note")
+            .ahlyBackground()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }

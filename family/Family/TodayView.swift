@@ -14,38 +14,42 @@ struct TodayView: View {
     var body: some View {
         NavigationStack {
             List {
-                if store.feed?.demo == true {
-                    Section {
-                        Label("Demo with simulated data. Hoda is not a real person.", systemImage: "theatermasks")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    }
-                }
+                Section {} header: { ScreenTitle(store.elderName) }
 
                 if !recentAlerts.isEmpty {
-                    Section("Needs your attention") {
+                    Section {
                         ForEach(recentAlerts) { AlertRow(alert: $0) }
+                    } header: {
+                        SectionTitle("Needs your attention")
                     }
                 }
 
-                Section("Today") {
+                if let memory = store.feed?.memory, memory.status != "off" {
+                    MemorySection(memory: memory, name: store.elderName)
+                }
+
+                Section {
                     if let today {
                         Text(today.summary).padding(.vertical, 4)
                     } else {
                         Text("No update yet today. One appears after \(store.elderName) talks with the companion.")
                             .foregroundStyle(.secondary)
                     }
+                } header: {
+                    SectionTitle("Today")
                 }
 
                 if !earlier.isEmpty {
-                    Section("Earlier") {
+                    Section {
                         ForEach(earlier) { day in
                             VStack(alignment: .leading, spacing: 6) {
-                                Text(Day.label(day.day)).font(.subheadline.weight(.semibold))
+                                Text(Day.label(day.day)).font(.system(.subheadline, design: .rounded, weight: .bold))
                                 Text(day.summary).foregroundStyle(.secondary)
                             }
                             .padding(.vertical, 4)
                         }
+                    } header: {
+                        SectionTitle("Earlier")
                     }
                 }
 
@@ -54,7 +58,7 @@ struct TodayView: View {
                     Text("Updates can take a few hours to reach this phone. Open the app or pull down to check now.")
                 }
             }
-            .navigationTitle(store.elderName)
+            .ahlyScreen(store.elderName)
             .refreshable { await store.refresh() }
         }
     }
@@ -65,9 +69,9 @@ private struct AlertRow: View {
 
     private var icon: (String, Color) {
         switch alert.kind {
-        case "distress": ("exclamationmark.triangle.fill", .red)
-        case "confusion": ("questionmark.circle.fill", .orange)
-        default: ("bubble.left.fill", .blue)
+        case "distress": ("exclamationmark.triangle.fill", .deepRed)
+        case "confusion": ("questionmark.circle.fill", .amber)
+        default: ("bubble.left.fill", .terracotta)
         }
     }
 
@@ -82,5 +86,57 @@ private struct AlertRow: View {
             }
         }
         .padding(.vertical, 4)
+    }
+}
+
+/// What the daily memory chats noticed this week, compared with her own first two weeks. No scores, no diagnosis.
+private struct MemorySection: View {
+    let memory: Feed.Memory
+    let name: String
+
+    var body: some View {
+        Section {
+            switch memory.status {
+            case "baseline":
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Getting to know \(name)'s usual way of talking: \(memory.done) of \(memory.needed) daily chats.")
+                    ProgressView(value: Double(memory.done), total: Double(memory.needed)).tint(.terracotta)
+                }
+                .padding(.vertical, 4)
+            case "waiting":
+                Text("Not enough daily chats this week to compare with \(name)'s usual.")
+                    .foregroundStyle(.secondary)
+            case "steady":
+                Label("\(name)'s daily chats look as usual this week.", systemImage: "checkmark.circle.fill")
+                    .foregroundStyle(Color.terracotta)
+                    .padding(.vertical, 4)
+            default:
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(memory.lines, id: \.self) { line in
+                        Label(line, systemImage: "circle.fill")
+                            .labelStyle(BulletLabel())
+                    }
+                    if memory.doctor {
+                        Text("Several changes showed up together. It may be worth mentioning to \(name)'s doctor at the next visit.")
+                            .font(.callout.weight(.medium))
+                            .padding(.top, 4)
+                    }
+                }
+                .padding(.vertical, 4)
+            }
+        } header: {
+            SectionTitle("Memory this week")
+        } footer: {
+            Text("Compared with \(name)'s own first two weeks of daily chats. This notices changes; it is not a diagnosis.")
+        }
+    }
+}
+
+private struct BulletLabel: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            configuration.icon.font(.system(size: 6)).foregroundStyle(Color.amber)
+            configuration.title
+        }
     }
 }

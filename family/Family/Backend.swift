@@ -18,12 +18,15 @@ struct Feed: Decodable {
     struct Elder: Decodable { let id: String; let name: String? }
     struct Alert: Decodable, Identifiable { let id: Int; let kind: String; let content: String; let createdAt: Date }
     struct Day: Decodable, Identifiable { let day: String; let summary: String; var id: String { day } }
+    /// The weekly "changes noticed" card from the daily memory chats. Status is off, baseline, waiting, steady, or changes.
+    struct Memory: Decodable { let status: String; let done: Int; let needed: Int; let lines: [String]; let doctor: Bool }
 
     let linked: Bool
     let demo: Bool?
     let elder: Elder?
     let alerts: [Alert]?
     let days: [Day]?
+    let memory: Memory?
 }
 
 struct FamilyNote: Decodable, Identifiable {

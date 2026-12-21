@@ -11,12 +11,13 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section {} header: { ScreenTitle("Settings") }
                 Section {
                     TextField("Your name", text: $name)
                         .textContentType(.givenName)
                         .onSubmit { Task { await store.rename(name.trimmingCharacters(in: .whitespaces)) } }
                 } header: {
-                    Text("Your name")
+                    SectionTitle("Your name")
                 } footer: {
                     Text("The companion uses this name when it passes on your notes.")
                 }
@@ -25,7 +26,7 @@ struct SettingsView: View {
                     if let invite {
                         LabeledContent("Code", value: invite).font(.title3.monospacedDigit())
                         ShareLink("Send invite", item: Config.inviteURL(code: invite),
-                                  message: Text("Join me on the Family app to follow \(store.elderName)'s updates. Code: \(invite)"))
+                                  message: Text("Join me on the Ahly Family app to follow \(store.elderName)'s updates. Code: \(invite)"))
                     } else {
                         Button {
                             Task { creatingInvite = true; invite = await store.createInvite(); creatingInvite = false }
@@ -38,22 +39,23 @@ struct SettingsView: View {
                         .disabled(creatingInvite)
                     }
                 } header: {
-                    Text("Family")
+                    SectionTitle("Family")
                 } footer: {
                     Text("The code works once and lasts 7 days. \(store.elderName) will be told when someone new joins.")
                 }
 
                 if let error = store.error {
-                    Section { Text(error).foregroundStyle(.red) }
+                    Section { Text(error).foregroundStyle(Color.deepRed) }
                 }
 
                 Section {
                     Button("Unlink from \(store.elderName)", role: .destructive) { confirmUnlink = true }
+                        .foregroundStyle(Color.deepRed)
                 } footer: {
                     Text("You'll need a new invite code to link again.")
                 }
             }
-            .navigationTitle("Settings")
+            .ahlyScreen("Settings")
             .onAppear { name = store.link?.name ?? "" }
             .confirmationDialog("Unlink from \(store.elderName)?", isPresented: $confirmUnlink, titleVisibility: .visible) {
                 Button("Unlink from \(store.elderName)", role: .destructive) { Task { await store.unlink() } }

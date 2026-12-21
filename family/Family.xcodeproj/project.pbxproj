@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		066745EFA20B66E43EB7B66A /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 593325129E7409C4803033A1 /* Store.swift */; };
 		147C1D371BCF3AC12A802002 /* FamilyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCB254FC597906C0F1F9842C /* FamilyApp.swift */; };
+		2E0586D2B97E5069AFA39AAB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 93EAC21916F83D2031B9DAA5 /* Assets.xcassets */; };
 		3E93E759978D31E956BD92A5 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAD84BA0D6A68230F990C051 /* Config.swift */; };
 		5FEBBC2F1828F4F4F3A77FC0 /* Backend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1947517EC49F0D8B30BB7C90 /* Backend.swift */; };
 		72E793ECABE93A0C1EBE85A3 /* Auth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32691AF5A1E3655D4D65A394 /* Auth.swift */; };
@@ -16,8 +17,10 @@
 		9B2025E46078C704FBF13331 /* PairingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBDB98BB4B107F30C30BD493 /* PairingView.swift */; };
 		A7A895E8EA1DBDB8E9A61325 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68E0C623A8EE91306EAE7A3C /* SettingsView.swift */; };
 		C949CCA7EE64A7F924CE25E5 /* NotesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEC17A2C7CCD4BAFF36942EF /* NotesView.swift */; };
+		DEE8841CB506D863382A4365 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B41E140168D0E4D1DE0B3CF /* Theme.swift */; };
 		ECD169F3B1095FA41ECE4FB6 /* Refresh.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73F94E7DB810AC43D451C181 /* Refresh.swift */; };
 		F5118C4ECBDAD6B6D6F574F6 /* DemoFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21F967416813D65D9F2B6EF1 /* DemoFlowTests.swift */; };
+		FF3BED4F4D60379B112D8216 /* Pacifico-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A95953AA433467FE7DE15D24 /* Pacifico-Regular.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -40,6 +43,9 @@
 		68E0C623A8EE91306EAE7A3C /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		6A7735098B3ADF37720D1778 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		73F94E7DB810AC43D451C181 /* Refresh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Refresh.swift; sourceTree = "<group>"; };
+		7B41E140168D0E4D1DE0B3CF /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		93EAC21916F83D2031B9DAA5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A95953AA433467FE7DE15D24 /* Pacifico-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Pacifico-Regular.ttf"; sourceTree = "<group>"; };
 		BCB254FC597906C0F1F9842C /* FamilyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyApp.swift; sourceTree = "<group>"; };
 		CBDB98BB4B107F30C30BD493 /* PairingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingView.swift; sourceTree = "<group>"; };
 		DAD84BA0D6A68230F990C051 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
@@ -57,9 +63,18 @@
 			);
 			sourceTree = "<group>";
 		};
+		4B7E295FD6CF0E815F3E7A89 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				A95953AA433467FE7DE15D24 /* Pacifico-Regular.ttf */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
 		BE0F1E9EDA8A4AF3648D0B00 /* Family */ = {
 			isa = PBXGroup;
 			children = (
+				93EAC21916F83D2031B9DAA5 /* Assets.xcassets */,
 				32691AF5A1E3655D4D65A394 /* Auth.swift */,
 				1947517EC49F0D8B30BB7C90 /* Backend.swift */,
 				DAD84BA0D6A68230F990C051 /* Config.swift */,
@@ -70,7 +85,9 @@
 				73F94E7DB810AC43D451C181 /* Refresh.swift */,
 				68E0C623A8EE91306EAE7A3C /* SettingsView.swift */,
 				593325129E7409C4803033A1 /* Store.swift */,
+				7B41E140168D0E4D1DE0B3CF /* Theme.swift */,
 				64F9245D652135E799878FCE /* TodayView.swift */,
+				4B7E295FD6CF0E815F3E7A89 /* Fonts */,
 			);
 			path = Family;
 			sourceTree = "<group>";
@@ -118,6 +135,7 @@
 			buildConfigurationList = 4BF055AC709C3EA9F083E934 /* Build configuration list for PBXNativeTarget "Family" */;
 			buildPhases = (
 				150BA1499D8FB5262DCA8E4F /* Sources */,
+				D0F44D6CD98DAE7269BC1DF1 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -170,6 +188,18 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		D0F44D6CD98DAE7269BC1DF1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2E0586D2B97E5069AFA39AAB /* Assets.xcassets in Resources */,
+				FF3BED4F4D60379B112D8216 /* Pacifico-Regular.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		150BA1499D8FB5262DCA8E4F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -184,6 +214,7 @@
 				ECD169F3B1095FA41ECE4FB6 /* Refresh.swift in Sources */,
 				A7A895E8EA1DBDB8E9A61325 /* SettingsView.swift in Sources */,
 				066745EFA20B66E43EB7B66A /* Store.swift in Sources */,
+				DEE8841CB506D863382A4365 /* Theme.swift in Sources */,
 				7E3F4E9B860D653CCACAAEBB /* TodayView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
