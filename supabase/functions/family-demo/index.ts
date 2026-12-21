@@ -1,4 +1,5 @@
-// Links the caller to a clearly labeled demo elder with 30 days of simulated summaries and alerts,
+// Links the caller to a clearly labeled demo elder with 30 days of simulated summaries and alerts, and
+// 45 days of simulated daily chats whose last week shows a few memory changes for the family card,
 // so the family app can be shown before a real elder has used the companion for weeks.
 // The demo elder is a separate auth user marked with app_metadata.demo, and never mixes with real data.
 // Its history is re-dated to end today whenever it has gone stale.
@@ -6,6 +7,7 @@
 // Request: POST { name?: string } with the family member's access token. Response: { elder_id }
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { clientFor } from "../_shared/elder.ts";
+import { withCors } from "../_shared/web.ts";
 
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
@@ -34,7 +36,7 @@ const ALERTS = [
 const dayOf = (date: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE }).format(date);
 const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000);
 
-Deno.serve(async (req) => {
+Deno.serve(withCors(async (req) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
 
   const { data: auth } = await clientFor(req).auth.getUser();
@@ -53,7 +55,7 @@ Deno.serve(async (req) => {
     console.error("demo setup failed", error);
     return new Response("Demo setup failed", { status: 500 });
   }
-});
+}));
 
 async function demoElder(): Promise<string> {
   const created = await admin.auth.admin.createUser({
@@ -73,7 +75,7 @@ async function demoElder(): Promise<string> {
     if (!id) throw created.error ?? new Error("demo elder missing");
   }
   const { error } = await admin.from("elders")
-    .upsert({ id, name: "Hoda", gender: "female", check_ins: true, onboarded_at: new Date().toISOString() });
+    .upsert({ id, name: "Hoda", gender: "female", check_ins: true, daily_chat: "yes", daily_chat_time: "10:00", onboarded_at: new Date().toISOString() });
   if (error) throw error;
   return id;
 }
@@ -81,6 +83,7 @@ async function demoElder(): Promise<string> {
 /// Rewrites the simulated history so its newest day is today.
 async function refreshHistory(elderId: string) {
   const today = dayOf(new Date());
+  await refreshCheckins(elderId, today);
   const { data: latest } = await admin.from("summaries").select("day").eq("elder_id", elderId)
     .order("day", { ascending: false }).limit(1).maybeSingle();
   if (latest?.day === today) return;
@@ -107,4 +110,36 @@ async function refreshHistory(elderId: string) {
   ]);
   if (s.error) throw s.error;
   if (a.error) throw a.error;
+}
+
+/// Simulated daily chats: a steady baseline, then a last week with more pauses, fewer words remembered, and more
+/// searching for words, so the family card shows what a change looks like. Noise is fixed, so reloads match.
+async function refreshCheckins(elderId: string, today: string) {
+  const { data: latest } = await admin.from("checkins").select("day").eq("elder_id", elderId)
+    .order("day", { ascending: false }).limit(1).maybeSingle();
+  if (latest?.day === today) return;
+  await admin.from("checkins").delete().eq("elder_id", elderId);
+
+  const noise = (i: number, salt: number) => (Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453) % 1; // -1 to 1
+  const rows = Array.from({ length: 45 }, (_, n) => {
+    const i = 44 - n; // days ago
+    const changed = i < 7;
+    return {
+      elder_id: elderId,
+      session: `demo-${i}`,
+      day: dayOf(daysAgo(i)),
+      orientation: noise(i, 1) > 0.85 ? 1 : 2,
+      recall: changed ? (noise(i, 2) > 0 ? 2 : 1) : noise(i, 2) > 0.7 ? 2 : 3,
+      fluency: Math.round(15 + 2 * noise(i, 3) - (changed ? 1 : 0)),
+      word_finding: changed ? 2 + (noise(i, 4) > 0.3 ? 1 : 0) : noise(i, 4) > 0.5 ? 1 : 0,
+      repeated: false,
+      words_per_minute: 128 + 6 * noise(i, 5) - (changed ? 4 : 0),
+      pauses_per_100_words: (changed ? 9.5 : 6) + 1.2 * noise(i, 6),
+      lexical_diversity: 0.8 + 0.02 * noise(i, 7),
+      words_per_turn: 14 + 3 * noise(i, 8),
+      note: null,
+    };
+  });
+  const { error } = await admin.from("checkins").insert(rows);
+  if (error) throw error;
 }

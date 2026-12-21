@@ -4,10 +4,13 @@
 //
 // Request: POST {} with the family member's access token.
 // Response: { linked: false } or
-//   { linked: true, demo, elder: { id, name }, alerts: [{ id, kind, content, created_at }], days: [{ day, summary }] }
+//   { linked: true, demo, elder: { id, name }, alerts: [{ id, kind, content, created_at }], days: [{ day, summary }],
+//     memory: { status, done, needed, lines, doctor } } (see memory.ts)
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { clientFor } from "../_shared/elder.ts";
+import { type Checkin, memoryCard } from "./memory.ts";
+import { withCors } from "../_shared/web.ts";
 
 const client = new Anthropic();
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -27,7 +30,7 @@ You get the companion's notes from that day. Write at most four warm sentences i
 const dayOf = (timestamp: string) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE }).format(new Date(timestamp));
 
-Deno.serve(async (req) => {
+Deno.serve(withCors(async (req) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
 
   const { data: auth } = await clientFor(req).auth.getUser();
@@ -45,14 +48,17 @@ Deno.serve(async (req) => {
 
   const since = new Date(Date.now() - DAYS * 86_400_000).toISOString();
   const sinceDay = dayOf(since);
-  const [{ data: elder }, { data: elderUser }, { data: alerts }, { data: cached }, { data: notes }] = await Promise.all([
-    admin.from("elders").select("name, gender").eq("id", elderId).maybeSingle(),
+  const [{ data: elder }, { data: elderUser }, { data: alerts }, { data: cached }, { data: notes }, { data: checkins }] = await Promise.all([
+    admin.from("elders").select("name, gender, daily_chat").eq("id", elderId).maybeSingle(),
     admin.auth.admin.getUserById(elderId),
     admin.from("alerts").select("id, kind, content, created_at").eq("elder_id", elderId)
       .gte("created_at", since).order("created_at", { ascending: false }),
     admin.from("summaries").select("day, content, note_count").eq("elder_id", elderId).gte("day", sinceDay),
     admin.from("day_notes").select("content, created_at").eq("elder_id", elderId).eq("shared", true)
       .gte("created_at", since).order("created_at"),
+    admin.from("checkins")
+      .select("day, orientation, recall, fluency, word_finding, repeated, words_per_minute, pauses_per_100_words, lexical_diversity")
+      .eq("elder_id", elderId).order("day").order("id"),
   ]);
 
   const name = elder?.name ?? "your family member";
@@ -91,8 +97,12 @@ Deno.serve(async (req) => {
     elder: { id: elderId, name: elder?.name ?? null },
     alerts: alerts ?? [],
     days,
+    memory: memoryCard(
+      (checkins ?? []) as Checkin[], elder?.daily_chat === "yes", name,
+      elder?.gender === "male" ? "He" : elder?.gender === "female" ? "She" : name, dayOf(new Date().toISOString()),
+    ),
   });
-});
+}));
 
 async function summarize(name: string, gender: string | null, day: string, notes: string[]) {
   const who = gender === "male" ? `${name} (a man, so use he/him)` : gender === "female" ? `${name} (she/her)` : name;
