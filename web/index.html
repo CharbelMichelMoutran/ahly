@@ -7,12 +7,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#F3C77E" />
     <meta name="description" content="Ahly is a voice companion for elders, with a family app that keeps relatives in touch." />
+    <link rel="canonical" href="https://ahly-two.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ahly-two.vercel.app/" />
+    <meta property="og:site_name" content="Ahly" />
+    <meta property="og:title" content="Ahly: no one should grow old alone" />
+    <meta property="og:description" content="A voice companion for Lebanon's elders, with a family app that keeps their children close, even from the other side of the world." />
+    <meta property="og:image" content="https://ahly-two.vercel.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ahly: No one should grow old alone. A Lebanese coffee cup on an orange background." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://ahly-two.vercel.app/og.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" />
     <title>Ahly</title>
   </head>
   <body>
-    <div id="root"></div>
+    <!--
+      Text-only copy of the page for search engines, link previews and visitors without JavaScript.
+      React's createRoot replaces it as soon as the app loads. Keep it in step with src/story/content.ts.
+    -->
+    <div id="root">
+      <style>
+        .static-copy { min-height: 100dvh; background: #F3C77E; }
+        .static-copy main { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      </style>
+      <div class="static-copy">
+        <main>
+          <p>A voice companion for Lebanon's elders</p>
+          <h1>No one should grow old alone.</h1>
+          <p>Ahly talks with older people, helps with everyday tasks, and keeps their family close, even from the other side of the world.</p>
+          <h2>The problem: Lebanon's elders are growing old in emptier homes</h2>
+          <p>Years of crisis sent a generation abroad for work. Their parents stayed. Many now spend most days with no one to talk to. 27.1% of Lebanon will be 60 or older by 2050, up from 11.2% in 2020 (UNFPA, 2022). 79,134 people emigrated in 2021 alone (Information International, 2022). 80% of older people depend on their families to get by (ILO and HelpAge, 2022).</p>
+          <h2>How it started: on Red Cross calls</h2>
+          <p>As an EMT with the Lebanese Red Cross, what struck me most was not the emergencies. It was how alone so many of the people were. Ahly is my attempt at the part an ambulance can't fix.</p>
+          <h2>Meet Ahly: three buttons, one voice, nothing to learn</h2>
+          <ul>
+            <li>Let's chat: talk, like with a friend. Ahly asks about her day and lets her interrupt anytime.</li>
+            <li>Can you help me?: "Text my son that I'm fine." Ahly drafts it and asks before anything is sent.</li>
+            <li>Show me: she holds up a medicine box or a letter, and Ahly reads it aloud.</li>
+            <li>Ahly Family: her children get a short summary of each day, and an alert within seconds if she says she feels unwell.</li>
+          </ul>
+          <h2>What works today</h2>
+          <p>About 2 seconds from her last word to Ahly's voice on iPhone. 8 of 8 interruptions caught in iPhone tests. About 10 seconds for a spoken "I feel dizzy" to reach the family's phone. Two apps live, on iPhone and on the web.</p>
+          <h2>The honest limitation</h2>
+          <p>Ahly doesn't speak Lebanese yet. Today's Arabic voices are formal, and speech recognition stumbles on dialect, so Ahly speaks English for now.</p>
+          <p>Made by <a href="https://charbelmoutran.net">Charbel Moutran</a>, Stanford student and former EMT with the Lebanese Red Cross.</p>
+        </main>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
